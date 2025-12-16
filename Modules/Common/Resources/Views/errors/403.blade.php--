@@ -1,0 +1,35 @@
+@extends('common::errors.layouts.master')
+@section('title', 'Access Forbidden')
+
+@section('content')
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xxl-6 col-xl-7 col-md-6">
+                <div class="d-flex flex-column justify-content-between vh-100">
+                    {{-- 🔹 Header / Logo --}}
+                    <div class="text-center p-4">
+                        <img src="assets/img/logo.svg" alt="img" class="img-fluid">
+                    </div>
+
+                    {{-- 🔹 Error Content --}}
+                    <div class="d-flex flex-column justify-content-center align-items-center mb-4">
+                        <div class="mb-4">
+                            <img src="assets/img/authentication/error-403.svg" class="error-img img-fluid" alt="Img">
+                        </div>
+                        <h3 class="h2 mb-3 text-danger">Access Denied</h3>
+                        <p class="text-center">
+                            Error 403 – You don’t have permission to access this page.<br>
+                            Please contact your administrator if you believe this is a mistake.
+                        </p>
+                        <a href="{{ url('/') }}" class="btn btn-primary d-flex align-items-center">
+                            <i class="ti ti-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+
+                    {{-- 🔹 Footer --}}
+                    @include('common::errors.layouts.footer')
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
